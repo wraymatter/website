@@ -9,5 +9,17 @@ lang: en-GB
 themeColor: "#0C2F4F"
 tagline: Keep control of your data, your AI and your costs
 shortDescription: Independent consultancy for digital sovereignty, AI, media workflows, cloud migration and commercial.
+# Small interface labels used across the site.
+labels:
+  newTab: (opens in a new tab)
+  serviceStats: Why It Matters
+  exampleNote: An illustration of how we would approach a typical situation, not a client case study.
+  exampleSituation: The situation
+  exampleApproach: What we would do
+  exampleResult: What you come away with
+  scenarioQuestion: The real question
+  scenarioHelp: Where we would start
+  scenarioLink: See the service
+  failSourcePrefix: "Source:"
 description: WrayMatter Consulting helps leadership teams keep control of their data, adopt LLM and agentic AI safely, modernise media workflows, migrate to the cloud without lock-in and negotiate better technology deals.
 ---

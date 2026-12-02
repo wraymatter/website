@@ -16,8 +16,34 @@ const settings = defineCollection({
     tagline: z.string(),
     shortDescription: z.string(),
     description: z.string(),
+    labels: z.object({
+      newTab: z.string(),
+      serviceStats: z.string(),
+      exampleNote: z.string(),
+      exampleSituation: z.string(),
+      exampleApproach: z.string(),
+      exampleResult: z.string(),
+      scenarioQuestion: z.string(),
+      scenarioHelp: z.string(),
+      scenarioLink: z.string(),
+      failSourcePrefix: z.string(),
+    }),
   }),
 });
+
+// A figure from published research. Every stat must carry its source and a link to it.
+const stat = z.object({ figure: z.string(), text: z.string(), source: z.string(), url: z.string().url() });
+// A step-by-step diagram, drawn as numbered boxes joined by arrows.
+const flow = z.object({ label: z.string(), title: z.string(), intro: z.string().optional(), steps: z.array(z.object({ title: z.string(), text: z.string() })) });
+// A side-by-side comparison: how it usually goes, and how it goes with a plan.
+const compare = z.object({
+  label: z.string(),
+  title: z.string(),
+  before: z.object({ title: z.string(), points: z.array(z.string()) }),
+  after: z.object({ title: z.string(), points: z.array(z.string()) }),
+});
+// An illustrative scenario. Never a real client unless Jon has supplied it.
+const example = z.object({ label: z.string(), title: z.string(), situation: z.string(), approach: z.array(z.string()), result: z.string() });
 
 const step = z.object({
   icon: z.enum(['search', 'clipboard', 'layers', 'chart']),
@@ -38,6 +64,23 @@ const home = defineCollection({
     keywords: z.array(z.string()).default([]),
     h1: z.string(),
     h1Accent: z.string(),
+    questionsLabel: z.string(),
+    questions: z.array(z.string()),
+    statsLabel: z.string(),
+    statsTitle: z.string(),
+    statsIntro: z.string(),
+    stats: z.array(stat),
+    failLabel: z.string(),
+    failTitle: z.string(),
+    failIntro: z.string(),
+    failCausesTitle: z.string(),
+    failAnswersTitle: z.string(),
+    failures: z.array(z.object({ cause: z.string(), answer: z.string() })),
+    failSource: z.object({ text: z.string(), url: z.string().url() }),
+    scenariosLabel: z.string(),
+    scenariosTitle: z.string(),
+    scenariosIntro: z.string(),
+    scenarios: z.array(z.object({ service: z.string(), situation: z.string(), question: z.string(), help: z.string() })),
     servicesTitle: z.string(),
     servicesIntro: z.string(),
     trustLabel: z.string(),
@@ -49,6 +92,9 @@ const home = defineCollection({
     outcomesTitle: z.string(),
     outcomesIntro: z.string(),
     outcomes: z.array(z.object({ title: z.string(), text: z.string() })),
+    principlesLabel: z.string(),
+    principlesTitle: z.string(),
+    principles: z.array(z.object({ icon: z.string(), title: z.string(), text: z.string() })),
     aboutLabel: z.string(),
     aboutText: z.string(),
     aboutLink: z.string(),
@@ -79,6 +125,10 @@ const services = defineCollection({
       })
     ),
     aside: z.object({ label: z.string(), text: z.string() }).optional(),
+    stats: z.array(stat).default([]),
+    flow: flow.optional(),
+    compare: compare.optional(),
+    example: example.optional(),
     cta: z.string(),
     keywords: z.array(z.string()).default([]),
   }),

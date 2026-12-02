@@ -3,6 +3,10 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getSite, getServices, servicePath, plain, orgSchema, websiteSchema, webPageSchema, breadcrumb, type Service } from '../../lib/data';
 import { DIAGRAMS } from '../../lib/icons';
+import Stats from '../../components/Stats.astro';
+import Flow from '../../components/Flow.astro';
+import Compare from '../../components/Compare.astro';
+import Example from '../../components/Example.astro';
 
 export async function getStaticPaths() {
   const services = await getServices();
@@ -49,6 +53,8 @@ const icon = (name?: string) => (name && DIAGRAMS[name]) || '';
 <div class="page-hero-intro"><Intro /></div>
 </div>
 </section>
+
+{s.stats.length > 0 && <Stats stats={s.stats} label={site.labels.serviceStats} id="why" />}
 
 {s.layout === 'images' && (
   <section class="cap-images" aria-label="Capabilities">
@@ -104,6 +110,10 @@ const icon = (name?: string) => (name && DIAGRAMS[name]) || '';
     </div>
   </section>
 )}
+
+{s.flow && <Flow flow={s.flow} />}
+{s.compare && <Compare compare={s.compare} />}
+{s.example && <Example example={s.example} />}
 
 <section class="service-cta-section" aria-labelledby="deliver-title">
 <div class="container service-cta-inner">

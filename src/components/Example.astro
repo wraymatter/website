@@ -1,0 +1,23 @@
+---
+// An illustrative scenario, clearly labelled as such. Not a client case study.
+import { getSite } from '../lib/data';
+interface Props { example: { label: string; title: string; situation: string; approach: string[]; result: string }; id?: string }
+const { example, id = 'example' } = Astro.props;
+const { labels } = await getSite();
+---
+<section class="example-section" aria-labelledby={`${id}-title`}>
+<div class="container">
+<article class="example reveal">
+<div class="example-head">
+<span class="card-label">{example.label}</span>
+<h2 id={`${id}-title`}>{example.title}</h2>
+<p class="example-note">{labels.exampleNote}</p>
+</div>
+<div class="example-body">
+<div class="example-part"><h3>{labels.exampleSituation}</h3><p>{example.situation}</p></div>
+<div class="example-part"><h3>{labels.exampleApproach}</h3><ol>{example.approach.map((a) => <li>{a}</li>)}</ol></div>
+<div class="example-part example-part--result"><h3>{labels.exampleResult}</h3><p>{example.result}</p></div>
+</div>
+</article>
+</div>
+</section>

@@ -2,13 +2,16 @@
 import Base from '../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getSite, getHome, getServices, servicePath, orgSchema, websiteSchema, webPageSchema } from '../lib/data';
-import { STEP_ICONS } from '../lib/icons';
+import { STEP_ICONS, DIAGRAMS } from '../lib/icons';
+import Stats from '../components/Stats.astro';
 
 const site = await getSite();
 const homeEntry = await getHome();
 const home = homeEntry.data;
 const services = await getServices();
 const { Content: Intro } = await render(homeEntry);
+const byId = Object.fromEntries(services.map((s) => [s.id, s]));
+const L = site.labels;
 
 const graph = [
   orgSchema(site, services),
@@ -18,12 +21,19 @@ const graph = [
 ---
 <Base title={home.seoTitle} description={home.metaDescription} path="/" keywords={home.keywords} graph={graph}>
 <section class="hero" aria-labelledby="hero-title">
-<div class="container"><div class="hero-content">
+<div class="container hero-grid"><div class="hero-content">
 <h1 id="hero-title">{home.h1} <span class="text-accent">{home.h1Accent}</span></h1>
 <div class="hero-intro"><Intro /></div>
 <div class="hero-ctas"><a href="#services" class="btn btn-primary">Explore Our Services</a><a href="#methodology" class="btn btn-secondary">How We Work</a></div>
-</div></div>
+</div>
+<aside class="hero-questions" aria-labelledby="questions-title">
+<h2 class="card-label" id="questions-title">{home.questionsLabel}</h2>
+<ul class="question-list">{home.questions.map((q, i) => <li class:list={['question', { 'is-active': i === 0 }]} style={`--i:${i}`}><span class="question-mark" aria-hidden="true">?</span><span>{q}</span></li>)}</ul>
+</aside>
+</div>
 </section>
+
+<Stats stats={home.stats} label={home.statsLabel} title={home.statsTitle} intro={home.statsIntro} id="track-record" />
 
 <section id="services" aria-labelledby="services-title">
 <div class="container">
@@ -32,6 +42,45 @@ const graph = [
 {services.map((s) => (
   <div class="reveal"><a class="card pillar-card" href={servicePath(s)}><span class="card-label">{s.data.label}</span><h3>{s.data.cardTitle ?? s.data.title}</h3><p>{s.data.card}</p><span class="pillar-card-link">Learn more <span aria-hidden="true">&rarr;</span></span></a></div>
 ))}
+</div>
+</div>
+</section>
+
+<section id="why-projects-fail" class="fail-section" aria-labelledby="fail-title">
+<div class="container">
+<div class="section-header"><span class="card-label">{home.failLabel}</span><h2 id="fail-title">{home.failTitle}</h2><p>{home.failIntro}</p></div>
+<div class="fail-diagram">
+<div class="fail-head" aria-hidden="true"><span>{home.failCausesTitle}</span><span></span><span>{home.failAnswersTitle}</span></div>
+<ol class="fail-list">
+{home.failures.map((f, i) => (
+  <li class="fail-row reveal">
+    <div class="fail-cause"><span class="fail-num">{String(i + 1).padStart(2, '0')}</span><span class="fail-mobile-label">{home.failCausesTitle}</span><p>{f.cause}</p></div>
+    <div class="fail-link" aria-hidden="true"><svg viewBox="0 0 48 24"><path d="M2 12h40M36 6l6 6-6 6" /></svg></div>
+    <div class="fail-answer"><span class="fail-mobile-label">{home.failAnswersTitle}</span><p>{f.answer}</p></div>
+  </li>
+))}
+</ol>
+<p class="fail-source">{L.failSourcePrefix} <a href={home.failSource.url} rel="noopener" target="_blank">{home.failSource.text}<span class="visually-hidden"> {L.newTab}</span></a></p>
+</div>
+</div>
+</section>
+
+<section id="scenarios" class="scenarios-section" aria-labelledby="scenarios-title">
+<div class="container">
+<div class="section-header"><span class="card-label">{home.scenariosLabel}</span><h2 id="scenarios-title">{home.scenariosTitle}</h2><p>{home.scenariosIntro}</p></div>
+<div class="scenario-grid">
+{home.scenarios.map((sc) => {
+  const svc = byId[sc.service];
+  return (
+    <article class="scenario reveal">
+      {svc && <span class="card-label">{svc.data.menu}</span>}
+      <p class="scenario-situation">{sc.situation}</p>
+      <div class="scenario-q"><span class="scenario-k">{L.scenarioQuestion}</span><p>{sc.question}</p></div>
+      <div class="scenario-h"><span class="scenario-k">{L.scenarioHelp}</span><p>{sc.help}</p></div>
+      {svc && <a class="scenario-link" href={servicePath(svc)}>{L.scenarioLink}<span class="visually-hidden">: {svc.data.menu}</span> <span aria-hidden="true">&rarr;</span></a>}
+    </article>
+  );
+})}
 </div>
 </div>
 </section>
@@ -64,6 +113,17 @@ const graph = [
 <div class="outcomes-block" id="outcomes">
 <div class="outcomes-header"><span class="card-label">{home.outcomesLabel}</span><h3>{home.outcomesTitle}</h3><p>{home.outcomesIntro}</p></div>
 <div class="outcomes-grid">{home.outcomes.map((o) => <div class="outcome-item"><h4>{o.title}</h4><p>{o.text}</p></div>)}</div>
+</div>
+</div>
+</section>
+
+<section id="principles" class="principles-section" aria-labelledby="principles-title">
+<div class="container">
+<div class="section-header"><span class="card-label">{home.principlesLabel}</span><h2 id="principles-title">{home.principlesTitle}</h2></div>
+<div class="principles-grid">
+{home.principles.map((p) => (
+  <div class="principle reveal"><div class="diagram-icon principle-icon" set:html={DIAGRAMS[p.icon] ?? STEP_ICONS[p.icon] ?? ''} /><h3>{p.title}</h3><p>{p.text}</p></div>
+))}
 </div>
 </div>
 </section>

@@ -1,0 +1,23 @@
+---
+// A numbered step diagram: boxes joined by arrows, wrapping to a column on phones.
+interface Props { flow: { label: string; title: string; intro?: string; steps: { title: string; text: string }[] }; id?: string }
+const { flow, id = 'flow' } = Astro.props;
+---
+<section class="flow-section" aria-labelledby={`${id}-title`}>
+<div class="container">
+<div class="section-header">
+<span class="card-label">{flow.label}</span>
+<h2 id={`${id}-title`}>{flow.title}</h2>
+{flow.intro && <p>{flow.intro}</p>}
+</div>
+<ol class:list={['flow', `flow--${flow.steps.length}`]}>
+{flow.steps.map((st, i) => (
+  <li class="flow-step reveal" style={`--i:${i}`}>
+    <span class="flow-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+    <h3>{st.title}</h3>
+    <p>{st.text}</p>
+  </li>
+))}
+</ol>
+</div>
+</section>

@@ -1,0 +1,28 @@
+---
+// Figures from published research, each with a linked source.
+interface Stat { figure: string; text: string; source: string; url: string }
+import { getSite } from '../lib/data';
+interface Props { stats: Stat[]; label?: string; title?: string; intro?: string; id?: string }
+const { stats, label, title, intro, id = 'stats' } = Astro.props;
+const { labels } = await getSite();
+---
+<section class="stats-section" id={id} aria-labelledby={`${id}-title`}>
+<div class="container">
+{title ? (
+  <div class="section-header">
+    {label && <span class="card-label">{label}</span>}
+    <h2 id={`${id}-title`}>{title}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+) : <h2 class="card-label stats-label" id={`${id}-title`}>{label}</h2>}
+<ul class:list={['stats-grid', `stats-grid--${stats.length}`]}>
+{stats.map((s) => (
+  <li class="stat reveal">
+    <span class="stat-figure">{s.figure}</span>
+    <p class="stat-text">{s.text}</p>
+    <a class="stat-source" href={s.url} rel="noopener" target="_blank">{s.source}<span class="visually-hidden"> {labels.newTab}</span></a>
+  </li>
+))}
+</ul>
+</div>
+</section>

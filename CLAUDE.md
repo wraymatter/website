@@ -26,6 +26,8 @@ All copy is Markdown in `src/content/`. Change wording there, never in `.astro` 
 | Sitemap, robots.txt, llms.txt, manifest | generated from the Markdown by `src/pages/*.ts` |
 | Security headers | `public/_headers` |
 
+Optional blocks on a service page, all in its frontmatter: `stats` (research figures), `flow` (a numbered step diagram), `compare` (before and after) and `example` (an illustrative scenario). The home page has the hero questions, track-record stats, the "why projects fail" diagram, scenarios and principles. Small shared labels live under `labels` in `site.md`.
+
 To add a service, copy a file in `src/content/services/`, change `order` and the frontmatter. It appears in the menus, home page, footer, sitemap and llms.txt automatically. Service `layout` is one of `light`, `images`, `dark` or `panel`; icon names are in `src/lib/icons.ts`.
 
 ## Rules
@@ -33,6 +35,8 @@ To add a service, copy a file in `src/content/services/`, change `order` and the
 - **Writing style:** UK English. Plain, direct, no hype. Never use em dashes.
 - **Offer:** all work is bespoke. Never publish prices, packages, tiers or bundles. The call to action is a briefing or consultation via the contact form or email.
 - **No fabrication:** never invent clients, case studies, testimonials, figures or credentials. Only use facts Jon has supplied.
+- **Stats:** only figures from published research, each with its source named and linked. Check the figure against the source before adding it.
+- **Examples:** scenarios are illustrations of how we would approach a typical situation, and the page says so. Never present one as a client.
 - **Privacy:** no cookies, analytics, trackers, CDNs or third-party scripts. Fonts are self-hosted. The contact form stores nothing; it opens the visitor's email app.
 - **Security policy:** `public/_headers` allows one inline script by hash. If you change the inline script in `Base.astro`, update the hash.
 - Mobile layout must work at phone width with no sideways scroll.

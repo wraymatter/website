@@ -78,3 +78,14 @@ if (form) {
     form.reset();
   });
 }
+
+// ----- Hero questions: highlight one at a time -----
+const questions = document.querySelectorAll('.question');
+if (questions.length > 1 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let current = 0;
+  setInterval(() => {
+    questions[current].classList.remove('is-active');
+    current = (current + 1) % questions.length;
+    questions[current].classList.add('is-active');
+  }, 2800);
+}

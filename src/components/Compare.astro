@@ -1,0 +1,25 @@
+---
+// Side-by-side: how it usually goes, and how it goes with a plan.
+interface Side { title: string; points: string[] }
+interface Props { compare: { label: string; title: string; before: Side; after: Side }; id?: string }
+const { compare, id = 'compare' } = Astro.props;
+---
+<section class="compare-section" aria-labelledby={`${id}-title`}>
+<div class="container">
+<div class="section-header">
+<span class="card-label">{compare.label}</span>
+<h2 id={`${id}-title`}>{compare.title}</h2>
+</div>
+<div class="compare">
+<div class="compare-col compare-col--before reveal">
+<h3>{compare.before.title}</h3>
+<ul>{compare.before.points.map((p) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg><span>{p}</span></li>)}</ul>
+</div>
+<div class="compare-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h15M14 6l6 6-6 6" /></svg></div>
+<div class="compare-col compare-col--after reveal">
+<h3>{compare.after.title}</h3>
+<ul>{compare.after.points.map((p) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" /></svg><span>{p}</span></li>)}</ul>
+</div>
+</div>
+</div>
+</section>
