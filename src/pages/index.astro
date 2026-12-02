@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import PackCard from '../components/PackCard.astro';
+import { getCollection } from 'astro:content';
+
+const packs = (await getCollection('packs')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base>
+  <section>
+    <div class="wrap" style="display:flex; flex-direction:column; gap:26px; padding-top:24px">
+      <span class="eyebrow">Private AI for small businesses</span>
+      <h1>Automate the busywork.<br />Keep your data yours.</h1>
+      <p class="lede">
+        Practical, download-and-go packs that show you how to hand repetitive work to AI and run it
+        on infrastructure you control, so client data never ends up training someone else's model.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <a class="btn" href="#packs">See the packs</a>
+        <a class="btn ghost" href="/hire">Rather we did it for you?</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="packs">
+    <div class="wrap" style="display:flex; flex-direction:column; gap:36px">
+      <div style="display:flex; flex-direction:column; gap:12px">
+        <h2>Pick your pack</h2>
+        <p class="lede">Instant download. No calls, no sales pitch, no subscription.</p>
+      </div>
+      <div class="grid">
+        {packs.map((pack) => <PackCard pack={pack} />)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid" style="align-items:start">
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <h3>Written for owners, not engineers</h3>
+        <p class="muted" style="margin:0">Every step assumes you run a business, not a server room.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <h3>UK GDPR in mind</h3>
+        <p class="muted" style="margin:0">Data safety is built in from the first step, not bolted on at the end.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <h3>Your tools, your choice</h3>
+        <p class="muted" style="margin:0">Covers Power Automate, Zapier, Make and n8n, so you are never locked to one vendor.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap"><div style="display:flex; flex-direction:column; gap:28px; max-width:760px">
+      <h2>Questions</h2>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <h3>What does "private AI" mean?</h3>
+        <p class="muted" style="margin:0">AI running on hardware you own or on UK/EU hosting you control, so your data isn't used to train anyone else's model.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <h3>What format are the packs?</h3>
+        <p class="muted" style="margin:0">[PACK FORMAT, e.g. PDF guides plus editable templates]</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px">
+        <h3>What if I get stuck?</h3>
+        <p class="muted" style="margin:0">Each pack includes details on <a href="/hire">hiring Wraymatter</a> to set it up for you.</p>
+      </div>
+    </div></div>
+  </section>
+</Base>

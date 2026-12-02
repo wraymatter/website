@@ -1,0 +1,3 @@
+# Wraymatter: practical packs for private AI and data sovereignty for small businesses (UK).
+User-agent: *
+Allow: /

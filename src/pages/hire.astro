@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+<Base title="Hire us" description="Got stuck with a pack, or would rather have it done for you? Hire Wraymatter.">
+  <section>
+    <div class="wrap" style="display:flex; flex-direction:column; gap:24px; max-width:800px; padding-top:24px">
+      <span class="eyebrow">Done for you</span>
+      <h1>Rather we set it up?</h1>
+      <p class="lede">
+        The packs are built so you can do it yourself. If you get stuck, or simply don't have the time,
+        Wraymatter can build it for you.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3>AI automation</h3>
+          <p class="muted" style="margin:0">We find your biggest time sinks and build the automations.</p>
+        </div>
+        <div class="card">
+          <h3>Data sovereignty</h3>
+          <p class="muted" style="margin:0">We move your files, AI and backups onto infrastructure you control.</p>
+        </div>
+        <div class="card featured">
+          <h3>Private AI</h3>
+          <p class="muted" style="margin:0">Both, so your automations run without client data leaving your control.</p>
+        </div>
+      </div>
+      <div>
+        <a class="btn" href={`mailto:${site.email}?subject=Wraymatter%20enquiry`}>Email us</a>
+      </div>
+    </div>
+  </section>
+</Base>

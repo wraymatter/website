@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const packs = await getCollection('packs');
+  return packs.map((pack) => ({ params: { id: pack.id }, props: { pack } }));
+}
+
+const { pack } = Astro.props;
+const d = pack.data;
+const { Content } = await render(pack);
+---
+<Base title={d.title} description={d.summary}>
+  <section>
+    <div class="wrap" style="display:flex; flex-direction:column; gap:24px; max-width:800px; padding-top:24px">
+      <a href="/#packs" class="muted" style="font-size:15px">← All packs</a>
+      <span class="eyebrow">{d.tag}</span>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <div class="body"><Content /></div>
+      <div class="card">
+        <h3>What's inside</h3>
+        <ul>{d.includes.map((item) => <li>{item}</li>)}</ul>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between">
+          <span class="price">{d.price}</span>
+          <a class="btn" href={d.checkout}>Buy now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .body :global(p) { color: var(--ink-2); }
+</style>

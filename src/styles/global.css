@@ -1,0 +1,83 @@
+/* Wraymatter draft design tokens. Change colours here, nowhere else. */
+:root {
+  --paper: #f5f3ee;
+  --paper-2: #ebe8e0;
+  --ink: #15171c;
+  --ink-2: #4a4f59;
+  --line: #d9d5ca;
+  --accent: #1f5a45;
+  --accent-ink: #f5f3ee;
+  --accent-soft: #dce8e1;
+  --radius: 14px;
+  --max: 1120px;
+  --font: ui-sans-serif, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121412;
+    --paper-2: #1b1e1b;
+    --ink: #eeece6;
+    --ink-2: #a7aaa3;
+    --line: #2c302c;
+    --accent: #7fc4a5;
+    --accent-ink: #121412;
+    --accent-soft: #1f2e27;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+}
+a { color: var(--accent); }
+img { max-width: 100%; }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.015em; }
+h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(38px, 6vw, 68px); }
+h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(28px, 4vw, 42px); }
+h3 { font-size: 20px; font-weight: 650; }
+
+.lede { font-size: clamp(18px, 2.2vw, 21px); color: var(--ink-2); max-width: 640px; }
+.eyebrow { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 13px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+}
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn:hover { filter: brightness(1.08); }
+
+section { padding: 88px 0; border-top: 1px solid var(--line); }
+section:first-of-type { border-top: 0; }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card.featured { background: var(--accent-soft); border-color: var(--accent); }
+.card ul { margin: 0; padding-left: 18px; color: var(--ink-2); }
+.price { font-family: var(--serif); font-size: 36px; font-weight: 600; }
+.muted { color: var(--ink-2); }
