@@ -60,4 +60,4 @@ contactIntro: "Talk to a senior consultant, free and without obligation, about t
 pricingNote: Pricing is set per engagement, as a fixed fee, phased plan, day rate or outcome-based model, to suit the work.
 ---
 
-Sovereignty, AI, media operations, cloud and supplier contracts now sit on the board agenda, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.
+Sovereignty, AI, media operations, cloud and supplier contracts are now leadership decisions, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.
