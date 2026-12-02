@@ -1,6 +1,7 @@
-# Wraymatter website
+# WrayMatter Consulting website
 
 Static Astro site, hosted on Cloudflare Pages. Every push to `main` rebuilds and publishes the live site.
+Layout comes from the gnosis template; every word of copy lives in Markdown.
 
 ## How Claude works on this repo
 
@@ -11,35 +12,35 @@ Static Astro site, hosted on Cloudflare Pages. Every push to `main` rebuilds and
 
 ## Where things live
 
+All copy is Markdown in `src/content/`. Change wording there, never in `.astro` or `.ts` files.
+
 | What | Where |
 |---|---|
-| Site name, tagline, contact email | `src/site.ts` |
-| Colours, fonts, spacing | `src/styles/global.css` (`:root` tokens only) |
-| Services (title, summary, "where we can help" list, body) | `src/content/services/*.md` |
-| Home page | `src/pages/index.astro` |
-| About page | `src/pages/about.astro` |
-| Privacy page | `src/pages/privacy.astro` |
-| Header, footer, page meta | `src/layouts/Base.astro` |
+| Site name, address, email, tagline, descriptions | `src/content/settings/site.md` |
+| Home page (hero, steps, outcomes, about, contact copy) | `src/content/home/home.md` (hero intro is the body) |
+| Services (one file each; file name is the URL) | `src/content/services/*.md` (intro is the body, capabilities in frontmatter) |
+| FAQs (each `## Question` heading plus its answer) | `src/content/faq/faq.md` |
+| Colours (WrayMatter blue, gold, gray) | `src/styles/global.css` (`:root` tokens only) |
+| Page structure | `src/layouts/Base.astro`, `src/pages/` |
+| Sitemap, robots.txt, llms.txt, manifest | generated from the Markdown by `src/pages/*.ts` |
 | Security headers | `public/_headers` |
 
-To add a service, copy an existing file in `src/content/services/` and change the frontmatter. It appears on the home page and gets its own page at `/services/<file-name>` automatically.
+To add a service, copy a file in `src/content/services/`, change `order` and the frontmatter. It appears in the menus, home page, footer, sitemap and llms.txt automatically. Service `layout` is one of `light`, `images`, `dark` or `panel`; icon names are in `src/lib/icons.ts`.
 
 ## Rules
 
 - **Writing style:** UK English. Plain, direct, no hype. Never use em dashes.
-- **Offer:** all work is bespoke. Never publish prices, packages or tiers. The call to action is always to email to arrange a consultation (use `consultationLink()` from `src/site.ts`).
+- **Offer:** all work is bespoke. Never publish prices, packages, tiers or bundles. The call to action is a briefing or consultation via the contact form or email.
 - **No fabrication:** never invent clients, case studies, testimonials, figures or credentials. Only use facts Jon has supplied.
-- **Privacy is the product:** no cookies, analytics, trackers, third-party fonts, CDNs or embedded scripts. Use system fonts. If something would need a cookie banner, don't add it.
-- **Forms:** none yet. If one is added, nothing is stored on the site; submissions go straight to the CRM, with a spam check and privacy tick.
-- **Placeholders** are written as `[LIKE THIS]`. Never invent a value to fill one; leave it and list it when reporting back.
+- **Privacy:** no cookies, analytics, trackers, CDNs or third-party scripts. Fonts are self-hosted. The contact form stores nothing; it opens the visitor's email app.
+- **Security policy:** `public/_headers` allows one inline script by hash. If you change the inline script in `Base.astro`, update the hash.
 - Mobile layout must work at phone width with no sideways scroll.
 
 ## Feedback format
 
 Feedback is given per page and per section (name the page and the section heading). For each, note: wording, what to remove, what to add, styling, where a diagram beats text, and mobile issues. Apply every point, then report what changed per page.
 
-## SEO
+## Still to confirm
 
-- Long content goes on the site first; social posts link back to it (link in the first comment on LinkedIn, not the post).
-- Keep `public/robots.txt` describing the company.
-- Use the same business name and description everywhere it is listed.
+- `url` and `email` in `src/content/settings/site.md`.
+- A social share image (`og:image`) has not been added yet.

@@ -1,69 +1,96 @@
 ---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-700.css';
+import '@fontsource/inter/latin-800.css';
+import '@fontsource/inter/latin-900.css';
 import '../styles/global.css';
-import { site } from '../site';
+import { getSite, getServices, servicePath } from '../lib/data';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title: string;
+  description: string;
+  path: string;
+  keywords?: string[];
+  graph?: object[];
+  noindex?: boolean;
 }
-const { title, description = site.description } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const { title, description, path, keywords = [], graph = [], noindex = false } = Astro.props;
+const site = await getSite();
+const services = await getServices();
+const url = site.url + (path === '/' ? '/' : path);
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonical} />
-  </head>
-  <body>
-    <header class="wrap site-header">
-      <a href="/" class="logo">{site.name}</a>
-      <nav>
-        <a href="/#services">Services</a>
-        <a href="/about">About</a>
-        <a href={`mailto:${site.email}?subject=Consultation%20request`}>Contact</a>
-      </nav>
-    </header>
-    <main>
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span style="display:flex; gap:20px; flex-wrap:wrap">
-          <a href="/privacy">Privacy</a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </span>
-      </div>
-    </footer>
-  </body>
+<html lang={site.lang}>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>{title}</title>
+<meta name="description" content={description} />
+{keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
+<meta name="author" content={site.name} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
+<link rel="canonical" href={url} />
+<link rel="alternate" hreflang="en-GB" href={url} />
+<link rel="alternate" hreflang="x-default" href={url} />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:locale" content={site.locale} />
+<meta property="og:url" content={url} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="manifest" href="/site.webmanifest" />
+<link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+<meta name="theme-color" content={site.themeColor} />
+<meta name="format-detection" content="telephone=no" />
+{graph.length > 0 && <script type="application/ld+json" set:html={ld} />}
+<script is:inline>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<div class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+<button class="mobile-menu-close" type="button" aria-label="Close menu">&times;</button>
+{services.map((s) => <a href={servicePath(s)}>{s.data.menu}</a>)}
+<a href="/#methodology">Approach</a><a href="/faq">FAQs</a>
+<a class="btn btn-primary" href="/#contact">Book a Briefing</a>
+</div>
+<nav aria-label="Main">
+<div class="container nav-content">
+<a class="logo" href="/" aria-label={`${site.name} home`}>WRAYMATTER<span class="text-accent">CONSULTING</span></a>
+<div class="nav-links">
+<div class="nav-dropdown"><button class="nav-dropdown-trigger" type="button" aria-haspopup="true">Services</button><div class="nav-dropdown-menu">{services.map((s) => <a href={servicePath(s)}>{s.data.menu}</a>)}</div></div>
+<a href="/#methodology">Approach</a><a href="/#outcomes">Outcomes</a><a href="/#about">About</a>
+</div>
+<button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+<a class="btn btn-primary" href="/#contact">Book a Briefing</a>
+<div class="portal-login"><a class="btn btn-secondary nav-secondary" href="/faq">FAQs</a></div>
+</div>
+</nav>
+<span id="main" tabindex="-1"></span>
+<slot />
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-info"><div class="logo footer-logo">WRAYMATTER<span class="text-accent">CONSULTING</span></div><p>{site.shortDescription}</p></div>
+<div class="footer-links">
+<div><h2 class="footer-h">Services</h2><ul>{services.map((s) => <li><a href={servicePath(s)}>{s.data.menu}</a></li>)}</ul></div>
+<div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq">FAQs</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+</div>
+</div>
+<div class="footer-copy">&copy; {year} {site.legalName}. All rights reserved.</div>
+</div>
+</footer>
+</div>
+<script>
+  import '../scripts/site.js';
+</script>
+</body>
 </html>
-
-<style>
-  .site-header {
-    display: flex; flex-wrap: wrap; gap: 12px 28px;
-    align-items: center; justify-content: space-between;
-    padding-top: 22px; padding-bottom: 22px;
-  }
-  .logo {
-    font-family: var(--serif); font-weight: 600; font-size: 24px;
-    color: var(--ink); text-decoration: none; letter-spacing: -0.01em;
-  }
-  nav { display: flex; gap: 22px; }
-  nav a { color: var(--ink-2); text-decoration: none; font-size: 15px; }
-  nav a:hover { color: var(--ink); }
-  .site-footer { border-top: 1px solid var(--line); }
-  .footer-inner {
-    display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
-    padding-top: 28px; padding-bottom: 28px; font-size: 14px; color: var(--ink-2);
-  }
-</style>

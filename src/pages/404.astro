@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSite } from '../lib/data';
+const site = await getSite();
+---
+<Base title={`Page not found | ${site.name}`} description={site.description} path="/404" noindex>
+<section class="page-hero">
+<div class="container">
+<span class="card-label">404</span>
+<h1>That page has moved or never existed</h1>
+<p class="page-hero-intro">Try one of our services, or head back to the home page.</p>
+<div class="service-cta-buttons left"><a class="btn btn-primary" href="/">Back to Home</a><a class="btn btn-secondary" href="/faq">Read the FAQs</a></div>
+</div>
+</section>
+</Base>

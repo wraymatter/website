@@ -1,72 +1,95 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
-import { consultationLink } from '../site';
+import { render } from 'astro:content';
+import { getSite, getHome, getServices, servicePath, orgSchema, websiteSchema, webPageSchema } from '../lib/data';
+import { STEP_ICONS } from '../lib/icons';
 
-const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const site = await getSite();
+const homeEntry = await getHome();
+const home = homeEntry.data;
+const services = await getServices();
+const { Content: Intro } = await render(homeEntry);
+
+const graph = [
+  orgSchema(site, services),
+  websiteSchema(site),
+  webPageSchema(site, { path: '/', title: home.seoTitle, description: site.description, about: { '@id': `${site.url}/#organization` } }),
+];
 ---
-<Base>
-  <section>
-    <div class="wrap" style="display:flex; flex-direction:column; gap:26px; padding-top:24px">
-      <span class="eyebrow">Independent consultancy</span>
-      <h1>Take control of your data,<br />your tools and your workflows.</h1>
-      <p class="lede">
-        Wraymatter helps businesses reduce their reliance on Big Tech, put AI to work safely, get more from
-        their cloud and media workflows, and set up commercial systems that actually work.
-      </p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap">
-        <a class="btn" href={consultationLink()}>Arrange a consultation</a>
-        <a class="btn ghost" href="#services">See how we help</a>
-      </div>
-    </div>
-  </section>
+<Base title={home.seoTitle} description={home.metaDescription} path="/" keywords={home.keywords} graph={graph}>
+<section class="hero" aria-labelledby="hero-title">
+<div class="container hero-content">
+<h1 id="hero-title">{home.h1} <span class="text-accent">{home.h1Accent}</span></h1>
+<div class="hero-intro"><Intro /></div>
+<div class="hero-ctas"><a href="#services" class="btn btn-primary">Explore Our Services</a><a href="#methodology" class="btn btn-secondary">How We Work</a></div>
+</div>
+</section>
 
-  <section id="services">
-    <div class="wrap" style="display:flex; flex-direction:column; gap:36px">
-      <div style="display:flex; flex-direction:column; gap:12px">
-        <h2>How Wraymatter helps</h2>
-        <p class="lede">Every engagement is shaped around your business. Pick a starting point, or bring the whole problem.</p>
-      </div>
-      <div class="grid">
-        {services.map((s) => (
-          <a class="card service" href={`/services/${s.id}`}>
-            <h3>{s.data.title}</h3>
-            <p class="muted" style="margin:0">{s.data.summary}</p>
-            <span class="more">Find out more →</span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
+<section id="services" aria-labelledby="services-title">
+<div class="container">
+<div class="section-header"><h2 id="services-title">{home.servicesTitle}</h2><p>{home.servicesIntro}</p></div>
+<div class="pillar-grid">
+{services.map((s) => (
+  <div class="reveal"><a class="card pillar-card" href={servicePath(s)}><span class="card-label">{s.data.label}</span><h3>{s.data.cardTitle ?? s.data.title}</h3><p>{s.data.card}</p><span class="pillar-card-link">Learn more <span aria-hidden="true">&rarr;</span></span></a></div>
+))}
+</div>
+</div>
+</section>
 
-  <section>
-    <div class="wrap grid" style="align-items:start">
-      <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>Startups to established firms</h3>
-        <p class="muted" style="margin:0">From getting the foundations right first time to untangling years of quick fixes.</p>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>Media and beyond</h3>
-        <p class="muted" style="margin:0">Media companies, brands, and businesses newly producing video at volume.</p>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>Bespoke, not off the shelf</h3>
-        <p class="muted" style="margin:0">No packages or price lists. Every piece of work is scoped to what you actually need.</p>
-      </div>
-    </div>
-  </section>
+<div class="trust-bar">
+<div class="container">
+<p class="trust-label">{home.trustLabel}</p>
+<div class="reveal"><ul class="trust-logos">{home.platforms.map((p) => <li>{p}</li>)}</ul></div>
+</div>
+</div>
 
-  <section>
-    <div class="wrap" style="display:flex; flex-direction:column; gap:20px; align-items:flex-start">
-      <h2>Start with a conversation</h2>
-      <p class="lede">Tell us what you're trying to fix or build, and we'll arrange a consultation to talk it through.</p>
-      <a class="btn" href={consultationLink()}>Email to arrange a consultation</a>
+<section id="methodology" class="methodology-section" aria-labelledby="method-title">
+<div class="container">
+<div class="section-header"><h2 id="method-title">{home.methodTitle}</h2><p>{home.methodIntro}</p></div>
+<div class="workflow-diagram">
+{home.steps.map((st, i) => (
+  <>
+    {i > 0 && <div class="workflow-connector" aria-hidden="true"><div class="connector-line"></div><svg class="connector-arrow" viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" /></svg></div>}
+    <div class:list={['workflow-step', { 'workflow-step--highlight': st.highlight }]}>
+      <div class="workflow-icon" set:html={STEP_ICONS[st.icon]} />
+      <div class="workflow-step-number">0{i + 1}</div>
+      <h3>{st.title}{st.tag && <> <span class="workflow-optional-tag">{st.tag}</span></>}</h3>
+      <p>{st.text}</p>
+      <div class="workflow-output"><span class="output-label">{st.outLabel}</span><span>{st.out}</span></div>
+      {st.note && <p class="workflow-credit-note">{st.note}</p>}
     </div>
-  </section>
+  </>
+))}
+</div>
+<div class="outcomes-block" id="outcomes">
+<div class="outcomes-header"><span class="card-label">{home.outcomesLabel}</span><h3>{home.outcomesTitle}</h3><p>{home.outcomesIntro}</p></div>
+<div class="outcomes-grid">{home.outcomes.map((o) => <div class="outcome-item"><h4>{o.title}</h4><p>{o.text}</p></div>)}</div>
+</div>
+</div>
+</section>
+
+<section id="about" class="about-strip" aria-label="About WrayMatter">
+<div class="container about-strip-inner">
+<div class="reveal about-strip-image"><img src="/wraymatter-monogram.svg" alt="WrayMatter Consulting monogram" width="96" height="96" loading="lazy" /></div>
+<div class="reveal about-strip-text"><span class="card-label">{home.aboutLabel}</span><p>{home.aboutText}</p><a class="about-strip-link" href="/faq">{home.aboutLink} <span aria-hidden="true">&rarr;</span></a></div>
+</div>
+</section>
+
+<section id="contact" aria-labelledby="contact-title">
+<div class="container">
+<div class="card-contact">
+<div class="contact-header"><h2 id="contact-title">{home.contactTitle}</h2><p>{home.contactIntro}</p><p class="pricing-note">{home.pricingNote}</p></div>
+<form class="contact-form" novalidate data-email={site.email}>
+<div class="contact-form-row">
+<div class="form-group"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required /></div>
+<div class="form-group"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></div>
+</div>
+<div class="form-group"><label for="company">Company</label><input id="company" name="company" type="text" autocomplete="organization" placeholder="Your organisation" /></div>
+<div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Tell us about the decision in front of you..." required></textarea></div>
+<div class="form-status" role="status" aria-live="polite"></div>
+<button type="submit" class="btn btn-primary">Send Message</button>
+</form>
+</div>
+</div>
+</section>
 </Base>
-
-<style>
-  .service { text-decoration: none; color: inherit; transition: border-color 0.15s; }
-  .service:hover { border-color: var(--accent); }
-  .more { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 15px; }
-</style>

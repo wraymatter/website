@@ -1,35 +1,115 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { getCollection, render } from 'astro:content';
-import { consultationLink } from '../../site';
+import { render } from 'astro:content';
+import { getSite, getServices, servicePath, plain, orgSchema, websiteSchema, webPageSchema, breadcrumb, type Service } from '../../lib/data';
+import { DIAGRAMS } from '../../lib/icons';
 
 export async function getStaticPaths() {
-  const services = await getCollection('services');
+  const services = await getServices();
   return services.map((service) => ({ params: { id: service.id }, props: { service } }));
 }
 
-const { service } = Astro.props;
-const d = service.data;
-const { Content } = await render(service);
----
-<Base title={d.title} description={d.summary}>
-  <section>
-    <div class="wrap"><div style="display:flex; flex-direction:column; gap:24px; max-width:760px; padding-top:24px">
-      <a href="/#services" class="muted" style="font-size:15px">← All services</a>
-      <h1>{d.title}</h1>
-      <p class="lede">{d.summary}</p>
-      <div class="body"><Content /></div>
-      <div class="card">
-        <h3>Where we can help</h3>
-        <ul>{d.helpsWith.map((item) => <li>{item}</li>)}</ul>
-      </div>
-      <div>
-        <a class="btn" href={consultationLink(`${d.title}: consultation request`)}>Arrange a consultation</a>
-      </div>
-    </div></div>
-  </section>
-</Base>
+const { service } = Astro.props as { service: Service };
+const s = service.data;
+const site = await getSite();
+const services = await getServices();
+const path = servicePath(service);
+const { Content: Intro } = await render(service);
+const abs = (p: string) => site.url + p;
 
-<style>
-  .body :global(p) { color: var(--ink-2); margin: 0 0 14px; }
-</style>
+const graph = [
+  orgSchema(site, services),
+  websiteSchema(site),
+  webPageSchema(site, { path, title: s.seoTitle, description: s.metaDescription, about: { '@id': abs(path) + '#service' } }),
+  {
+    '@type': 'Service',
+    '@id': abs(path) + '#service',
+    name: s.title,
+    serviceType: s.label,
+    url: abs(path),
+    description: plain(service.body),
+    provider: { '@id': `${site.url}/#organization` },
+    audience: { '@type': 'BusinessAudience', audienceType: 'Executive leadership, CIOs, CTOs, COOs, CFOs and boards' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${s.title} capabilities`,
+      itemListElement: s.capabilities.map((c) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: c.title, description: c.text } })),
+    },
+  },
+  breadcrumb(site, [['Home', '/'], ['Services', '/#services'], [s.title, path]]),
+];
+const icon = (name?: string) => (name && DIAGRAMS[name]) || '';
+---
+<Base title={s.seoTitle} description={s.metaDescription} path={path} keywords={s.keywords} graph={graph}>
+<section class="page-hero">
+<div class="container">
+<div class="breadcrumbs"><a class="back-link" href="/"><span aria-hidden="true">&larr;</span> Home</a></div>
+<span class="card-label">{s.label}</span>
+<h1>{s.title}</h1>
+<div class="page-hero-intro"><Intro /></div>
+</div>
+</section>
+
+{s.layout === 'images' && (
+  <section class="cap-images" aria-label="Capabilities">
+    <div class="container">
+      <h2 class="card-label">Capabilities</h2>
+      <div class="grid">
+        {s.capabilities.map((c) => (
+          <div class="reveal"><div class="card"><div class="service-img-wrap"><div class={`service-art service-art--${c.art ?? 1}`} role="img" aria-label={`Abstract illustration: ${c.title}`}></div></div><h3>{c.title}</h3><p>{c.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{s.layout === 'dark' && (
+  <section class="broadcast-section" aria-label="Capabilities">
+    <div class="container">
+      <h2 class="card-label">Capabilities</h2>
+      <div class="vertical-grid">
+        {s.capabilities.map((c) => (
+          <div class="reveal"><div class="vertical-card"><div class="diagram-icon" set:html={icon(c.icon)} /><h3>{c.title}</h3><p>{c.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{s.layout === 'panel' && (
+  <section class="creator-section" aria-label="Capabilities">
+    <div class="container creator-panel">
+      <div class="creator-panel-text">
+        <h2 class="card-label">Capabilities</h2>
+        <div class="creator-capabilities">
+          {s.capabilities.map((c) => (
+            <div class="creator-cap reveal"><div class="diagram-icon" set:html={icon(c.icon)} /><h3>{c.title}</h3><p>{c.text}</p></div>
+          ))}
+        </div>
+      </div>
+      {s.aside && <div class="creator-panel-cta"><span class="creator-cta-label">{s.aside.label}</span><p>{s.aside.text}</p></div>}
+    </div>
+  </section>
+)}
+
+{s.layout === 'light' && (
+  <section class="dtc-section" aria-label="Capabilities">
+    <div class="container">
+      <h2 class="card-label">Capabilities</h2>
+      <div class="vertical-grid vertical-grid--2col">
+        {s.capabilities.map((c) => (
+          <div class="reveal"><div class="vertical-card"><div class="diagram-icon" set:html={icon(c.icon)} /><h3>{c.title}</h3><p>{c.text}</p></div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<section class="service-cta-section" aria-labelledby="deliver-title">
+<div class="container service-cta-inner">
+<h2 id="deliver-title">How We Deliver This</h2>
+<p>{s.cta}</p>
+<div class="service-cta-buttons"><a class="btn btn-secondary" href="/#methodology">See How We Engage</a><a class="btn btn-primary" href="/#contact">Discuss Your Priorities</a></div>
+</div>
+</section>
+</Base>

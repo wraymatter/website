@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSite, getServices, getFaq, orgSchema, websiteSchema, webPageSchema, breadcrumb } from '../lib/data';
+
+const site = await getSite();
+const services = await getServices();
+const { data, items } = await getFaq();
+const path = '/faq';
+
+const graph = [
+  orgSchema(site, services),
+  websiteSchema(site),
+  {
+    ...webPageSchema(site, { path, title: data.seoTitle, description: data.metaDescription, type: ['WebPage', 'FAQPage'] }),
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+  breadcrumb(site, [['Home', '/'], ['FAQs', path]]),
+];
+---
+<Base title={data.seoTitle} description={data.metaDescription} path={path} keywords={data.keywords} graph={graph}>
+<section class="page-hero">
+<div class="container">
+<div class="breadcrumbs"><a class="back-link" href="/"><span aria-hidden="true">&larr;</span> Home</a></div>
+<span class="card-label">{data.label}</span>
+<h1>{data.title}</h1>
+<p class="page-hero-intro">{data.intro}</p>
+</div>
+</section>
+<section class="faq-section" aria-label="Frequently asked questions">
+<div class="container">
+<div class="faq-list">
+{items.map((f, i) => <div class="faq-item reveal" id={`q${i + 1}`}><h2>{f.q}</h2><p>{f.a}</p></div>)}
+</div>
+</div>
+</section>
+<section class="service-cta-section" aria-labelledby="deliver-title">
+<div class="container service-cta-inner">
+<h2 id="deliver-title">{data.ctaTitle}</h2>
+<p>{data.ctaText}</p>
+<div class="service-cta-buttons"><a class="btn btn-secondary" href="/#services">Explore Our Services</a><a class="btn btn-primary" href="/#contact">Book a Briefing</a></div>
+</div>
+</section>
+</Base>

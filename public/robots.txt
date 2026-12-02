@@ -1,3 +1,0 @@
-# Wraymatter: independent UK consultancy for data sovereignty, AI implementation, cloud and media workflows, and commercial advisory.
-User-agent: *
-Allow: /
