@@ -1,18 +1,14 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const packs = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/packs' }),
+const services = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
-    tag: z.string(),
-    price: z.string(),
     order: z.number(),
     summary: z.string(),
-    includes: z.array(z.string()),
-    checkout: z.string(),
-    featured: z.boolean().default(false),
+    helpsWith: z.array(z.string()),
   }),
 });
 
-export const collections = { packs };
+export const collections = { services };

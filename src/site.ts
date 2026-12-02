@@ -1,8 +1,11 @@
 // Site-wide settings. Edit these instead of hunting through pages.
 export const site = {
   name: 'Wraymatter',
-  tagline: 'Private AI for small businesses',
+  tagline: 'Independent technology and commercial consultancy',
   description:
-    'Practical packs that help small businesses automate their work with AI and keep their data on infrastructure they control.',
+    'Wraymatter helps businesses take control of their data, put AI to work, fix their cloud and media workflows, and get their commercial systems right.',
   email: '[CONTACT EMAIL]',
 };
+
+export const consultationLink = (subject = 'Consultation request') =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;

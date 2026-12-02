@@ -28,9 +28,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <header class="wrap site-header">
       <a href="/" class="logo">{site.name}</a>
       <nav>
-        <a href="/#packs">Packs</a>
-        <a href="/hire">Hire us</a>
-        <a href="/privacy">Privacy</a>
+        <a href="/#services">Services</a>
+        <a href="/about">About</a>
+        <a href={`mailto:${site.email}?subject=Consultation%20request`}>Contact</a>
       </nav>
     </header>
     <main>
@@ -39,7 +39,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <footer class="site-footer">
       <div class="wrap footer-inner">
         <span>© {new Date().getFullYear()} {site.name}</span>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <span style="display:flex; gap:20px; flex-wrap:wrap">
+          <a href="/privacy">Privacy</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </span>
       </div>
     </footer>
   </body>

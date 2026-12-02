@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { consultationLink } from '../../site';
+
+export async function getStaticPaths() {
+  const services = await getCollection('services');
+  return services.map((service) => ({ params: { id: service.id }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const d = service.data;
+const { Content } = await render(service);
+---
+<Base title={d.title} description={d.summary}>
+  <section>
+    <div class="wrap"><div style="display:flex; flex-direction:column; gap:24px; max-width:760px; padding-top:24px">
+      <a href="/#services" class="muted" style="font-size:15px">← All services</a>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.summary}</p>
+      <div class="body"><Content /></div>
+      <div class="card">
+        <h3>Where we can help</h3>
+        <ul>{d.helpsWith.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div>
+        <a class="btn" href={consultationLink(`${d.title}: consultation request`)}>Arrange a consultation</a>
+      </div>
+    </div></div>
+  </section>
+</Base>
+
+<style>
+  .body :global(p) { color: var(--ink-2); margin: 0 0 14px; }
+</style>

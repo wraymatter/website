@@ -1,34 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
-import PackCard from '../components/PackCard.astro';
 import { getCollection } from 'astro:content';
+import { consultationLink } from '../site';
 
-const packs = (await getCollection('packs')).sort((a, b) => a.data.order - b.data.order);
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base>
   <section>
     <div class="wrap" style="display:flex; flex-direction:column; gap:26px; padding-top:24px">
-      <span class="eyebrow">Private AI for small businesses</span>
-      <h1>Automate the busywork.<br />Keep your data yours.</h1>
+      <span class="eyebrow">Independent consultancy</span>
+      <h1>Take control of your data,<br />your tools and your workflows.</h1>
       <p class="lede">
-        Practical, download-and-go packs that show you how to hand repetitive work to AI and run it
-        on infrastructure you control, so client data never ends up training someone else's model.
+        Wraymatter helps businesses reduce their reliance on Big Tech, put AI to work safely, get more from
+        their cloud and media workflows, and set up commercial systems that actually work.
       </p>
       <div style="display:flex; gap:12px; flex-wrap:wrap">
-        <a class="btn" href="#packs">See the packs</a>
-        <a class="btn ghost" href="/hire">Rather we did it for you?</a>
+        <a class="btn" href={consultationLink()}>Arrange a consultation</a>
+        <a class="btn ghost" href="#services">See how we help</a>
       </div>
     </div>
   </section>
 
-  <section id="packs">
+  <section id="services">
     <div class="wrap" style="display:flex; flex-direction:column; gap:36px">
       <div style="display:flex; flex-direction:column; gap:12px">
-        <h2>Pick your pack</h2>
-        <p class="lede">Instant download. No calls, no sales pitch, no subscription.</p>
+        <h2>How Wraymatter helps</h2>
+        <p class="lede">Every engagement is shaped around your business. Pick a starting point, or bring the whole problem.</p>
       </div>
       <div class="grid">
-        {packs.map((pack) => <PackCard pack={pack} />)}
+        {services.map((s) => (
+          <a class="card service" href={`/services/${s.id}`}>
+            <h3>{s.data.title}</h3>
+            <p class="muted" style="margin:0">{s.data.summary}</p>
+            <span class="more">Find out more →</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -36,35 +42,31 @@ const packs = (await getCollection('packs')).sort((a, b) => a.data.order - b.dat
   <section>
     <div class="wrap grid" style="align-items:start">
       <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>Written for owners, not engineers</h3>
-        <p class="muted" style="margin:0">Every step assumes you run a business, not a server room.</p>
+        <h3>Startups to established firms</h3>
+        <p class="muted" style="margin:0">From getting the foundations right first time to untangling years of quick fixes.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>UK GDPR in mind</h3>
-        <p class="muted" style="margin:0">Data safety is built in from the first step, not bolted on at the end.</p>
+        <h3>Media and beyond</h3>
+        <p class="muted" style="margin:0">Media companies, brands, and businesses newly producing video at volume.</p>
       </div>
       <div style="display:flex; flex-direction:column; gap:10px">
-        <h3>Your tools, your choice</h3>
-        <p class="muted" style="margin:0">Covers Power Automate, Zapier, Make and n8n, so you are never locked to one vendor.</p>
+        <h3>Bespoke, not off the shelf</h3>
+        <p class="muted" style="margin:0">No packages or price lists. Every piece of work is scoped to what you actually need.</p>
       </div>
     </div>
   </section>
 
   <section>
-    <div class="wrap"><div style="display:flex; flex-direction:column; gap:28px; max-width:760px">
-      <h2>Questions</h2>
-      <div style="display:flex; flex-direction:column; gap:6px">
-        <h3>What does "private AI" mean?</h3>
-        <p class="muted" style="margin:0">AI running on hardware you own or on UK/EU hosting you control, so your data isn't used to train anyone else's model.</p>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px">
-        <h3>What format are the packs?</h3>
-        <p class="muted" style="margin:0">[PACK FORMAT, e.g. PDF guides plus editable templates]</p>
-      </div>
-      <div style="display:flex; flex-direction:column; gap:6px">
-        <h3>What if I get stuck?</h3>
-        <p class="muted" style="margin:0">Each pack includes details on <a href="/hire">hiring Wraymatter</a> to set it up for you.</p>
-      </div>
-    </div></div>
+    <div class="wrap" style="display:flex; flex-direction:column; gap:20px; align-items:flex-start">
+      <h2>Start with a conversation</h2>
+      <p class="lede">Tell us what you're trying to fix or build, and we'll arrange a consultation to talk it through.</p>
+      <a class="btn" href={consultationLink()}>Email to arrange a consultation</a>
+    </div>
   </section>
 </Base>
+
+<style>
+  .service { text-decoration: none; color: inherit; transition: border-color 0.15s; }
+  .service:hover { border-color: var(--accent); }
+  .more { margin-top: auto; color: var(--accent); font-weight: 600; font-size: 15px; }
+</style>
