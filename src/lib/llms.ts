@@ -29,7 +29,7 @@ ${services.map((s) => `- [${s.data.title}](${site.url}${servicePath(s)}): ${s.da
 ## Contact
 
 - Email: ${site.email}
-- Book a briefing: ${site.url}/#contact
+- Book a consultation: ${site.url}/#contact
 `;
   }
 

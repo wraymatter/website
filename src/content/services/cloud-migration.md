@@ -25,4 +25,4 @@ cta: "We begin with an Executive Diagnostic: a short, fixed-scope review of your
 keywords: [cloud migration consultancy, cloud modernisation, sovereign cloud migration, hybrid cloud, FinOps, landing zone, AWS migration, Azure migration]
 ---
 
-Cloud programmes fail on planning, not technology. We assess your estate, choose the right destination, whether public, sovereign or hybrid, and run migrations that protect service, budget and your ability to change course later. Your board sees the cost, the risk and the payback before the first workload moves.
+Cloud programmes fail on planning, not technology. We assess your estate, choose the right destination, whether public, sovereign or hybrid, and run migrations that protect service, budget and your ability to change course later. You see the cost, the risk and the payback before the first workload moves.

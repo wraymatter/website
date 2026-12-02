@@ -70,7 +70,7 @@ if (form) {
       return;
     }
     const to = form.dataset.email;
-    const subject = `Briefing request from ${name}${company ? ` (${company})` : ''}`;
+    const subject = `Consultation request from ${name}${company ? ` (${company})` : ''}`;
     const body = `${message}\n\n${name}\n${email}${company ? `\n${company}` : ''}`;
     window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.className = 'form-status ok';

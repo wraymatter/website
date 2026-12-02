@@ -20,7 +20,7 @@ ctaText: Ask us directly. The first conversation is with a senior consultant, ca
 
 WrayMatter Consulting is an independent technology consultancy that advises leadership teams and delivers change in five areas: digital sovereignty, LLM and agentic AI, media workflows, cloud migration and commercial advisory. We help organisations make high-stakes technology decisions with confidence, then see them through to measurable results.
 
-## What is digital sovereignty and why should my board care?
+## What is digital sovereignty and why does it matter to my business?
 
 Digital sovereignty is your ability to control where your data lives, who can access it and how freely you can change technology provider. It matters because regulation such as GDPR, NIS2, DORA and the EU Data Act, extraterritorial access laws and supplier lock-in all create legal, operational and commercial risk. We assess that exposure and design practical architectures and exit plans that keep you in control.
 

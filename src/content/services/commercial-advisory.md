@@ -10,7 +10,7 @@ layout: light
 capabilities:
   - icon: funnel
     title: Vendor Selection and Procurement
-    text: Requirements, market scans, structured RFPs and scoring frameworks that turn a crowded vendor market into a clear, defensible choice. Every recommendation comes with the evidence trail your board, procurement team and auditors will want to follow, and a shortlist sized to the decision rather than to the market. Suppliers compete on your terms, not theirs.
+    text: Requirements, market scans, structured RFPs and scoring frameworks that turn a crowded vendor market into a clear, defensible choice. Every recommendation comes with the evidence trail your leadership, procurement team and auditors will want to follow, and a shortlist sized to the decision rather than to the market. Suppliers compete on your terms, not theirs.
   - icon: link
     title: Contract Negotiation
     text: Commercial terms, service levels, data ownership, exit clauses and price protections negotiated so the risk sits where it should. We make sure you can measure the service you are paying for, enforce it when it falls short, and leave cleanly if it does not deliver. Long renewals and automatic price rises are challenged before you sign, not after, and every obligation is written in plain English your teams can manage.

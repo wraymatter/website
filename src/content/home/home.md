@@ -23,7 +23,7 @@ steps:
     title: Executive Diagnostic
     text: A rapid, fixed-scope look at the decision in front of you, with an honest view on whether it stacks up, where the risks are and what success would require.
     outLabel: Deliverable
-    out: "A clear recommendation your board can act on: memo, deck or briefing"
+    out: "A clear recommendation you can act on: memo, deck or briefing"
     note: Scope and fee agreed upfront, before any work begins. No surprises.
   - icon: clipboard
     title: Discovery & Roadmap
@@ -43,7 +43,7 @@ steps:
     out: Measurable ROI
     highlight: true
 outcomesLabel: Why Clients Engage Us
-outcomesTitle: Board-Level Results
+outcomesTitle: Results You Can Measure
 outcomesIntro: Whatever the discipline, these are the results leadership teams engage us to achieve.
 outcomes:
   - title: Control and Resilience

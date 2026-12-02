@@ -31,4 +31,4 @@ cta: "We begin with an Executive Diagnostic: a short, fixed-scope review of your
 keywords: [digital sovereignty, data sovereignty, sovereign cloud, data residency, cloud exit strategy, NIS2, DORA, EU Data Act, sovereign AI]
 ---
 
-Where your data is stored, who can be compelled to hand it over and how easily you could switch provider are now board-level questions. We give you clear answers and a practical plan to keep control of your data, platforms and suppliers.
+Where your data is stored, who can be compelled to hand it over and how easily you could switch provider are now leadership questions. We give you clear answers and a practical plan to keep control of your data, platforms and suppliers.
