@@ -19,7 +19,7 @@ export async function getServices() {
   return (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 }
 
-export const servicePath = (s: Service) => `/services/${s.id}`;
+export const servicePath = (s: Service) => `/services/${s.id}/`;
 
 /** Plain text of a Markdown body, for meta tags and llms.txt. */
 export const plain = (body = '') =>
@@ -55,7 +55,8 @@ export function orgSchema(site: Site, services: Service[]) {
     name: site.name,
     legalName: site.legalName,
     url: site.url + '/',
-    logo: abs('/favicon.svg'),
+    logo: abs('/logo.png'),
+    image: abs('/og-image.png'),
     email: site.email,
     description: site.description,
     slogan: site.tagline,

@@ -21,6 +21,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           ref: main
+          # Full history, so the sitemap's lastmod dates come from real commit dates.
+          fetch-depth: 0
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -37,3 +39,15 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           # Cloudflare account ID (an identifier, not a secret).
           accountId: 919006617a577e8d7634d4d578c25512
+
+      # Tell Bing and other IndexNow engines the pages have changed. Never fails the deploy.
+      - name: Notify IndexNow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: 7f84e515dd691bee08094e2a3b51a61c
+        run: |
+          urls=$(grep -o '<loc>[^<]*</loc>' dist/sitemap.xml | sed 's#</\?loc>##g' | jq -R . | jq -s -c .)
+          host=$(echo "$urls" | jq -r '.[0]' | sed -E 's#https?://([^/]+).*#\1#')
+          body=$(jq -n -c --arg h "$host" --arg k "$INDEXNOW_KEY" --argjson u "$urls" '{host:$h,key:$k,urlList:$u}')
+          curl -sS -o /dev/null -w 'IndexNow HTTP %{http_code}\n' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' -d "$body"

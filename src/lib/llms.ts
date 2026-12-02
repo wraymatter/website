@@ -23,7 +23,7 @@ ${services.map((s) => `- [${s.data.title}](${site.url}${servicePath(s)}): ${s.da
 ## Key pages
 
 - [Home](${site.url}/): overview, engagement approach and contact form
-- [FAQs](${site.url}/faq): answers on scope, platforms, pricing and getting started
+- [FAQs](${site.url}/faq/): answers on scope, platforms, pricing and getting started
 - [Full text for AI assistants](${site.url}/llms-full.txt)
 
 ## Contact

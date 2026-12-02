@@ -5,7 +5,7 @@ import { getSite, getServices, getFaq, orgSchema, websiteSchema, webPageSchema, 
 const site = await getSite();
 const services = await getServices();
 const { data, items } = await getFaq();
-const path = '/faq';
+const path = '/faq/';
 
 const graph = [
   orgSchema(site, services),

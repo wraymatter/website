@@ -37,6 +37,13 @@ To add a service, copy a file in `src/content/services/`, change `order` and the
 - **Security policy:** `public/_headers` allows one inline script by hash. If you change the inline script in `Base.astro`, update the hash.
 - Mobile layout must work at phone width with no sideways scroll.
 
+## SEO
+
+- Page URLs end with a slash (`/faq/`, `/services/<id>/`). Keep links, canonicals and the sitemap that way; Cloudflare redirects the slashless form.
+- The sitemap's `lastmod` comes from each page's last git commit, so only commit content changes when the content really changes.
+- Every deploy pings IndexNow (Bing and others) using the key file in `public/`. Don't delete that file.
+- The social share image is `public/og-image.png` (1200 x 630); regenerate it if the tagline changes.
+
 ## Feedback format
 
 Feedback is given per page and per section (name the page and the section heading). For each, note: wording, what to remove, what to add, styling, where a diagram beats text, and mobile issues. Apply every point, then report what changed per page.
@@ -44,4 +51,3 @@ Feedback is given per page and per section (name the page and the section headin
 ## Still to confirm
 
 - `url` and `email` in `src/content/settings/site.md`.
-- A social share image (`og:image`) has not been added yet.

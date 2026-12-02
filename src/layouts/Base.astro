@@ -29,7 +29,6 @@ const year = new Date().getFullYear();
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>{title}</title>
 <meta name="description" content={description} />
-{keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
 <meta name="author" content={site.name} />
 <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
 <link rel="canonical" href={url} />
@@ -41,10 +40,16 @@ const year = new Date().getFullYear();
 <meta property="og:url" content={url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={`${site.url}/og-image.png`} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}: ${site.tagline}`} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content={`${site.url}/og-image.png`} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/logo.png" />
 <link rel="manifest" href="/site.webmanifest" />
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -59,7 +64,7 @@ const year = new Date().getFullYear();
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
 <button class="mobile-menu-close" type="button" aria-label="Close menu">&times;</button>
 {services.map((s) => <a href={servicePath(s)}>{s.data.menu}</a>)}
-<a href="/#methodology">Approach</a><a href="/faq">FAQs</a>
+<a href="/#methodology">Approach</a><a href="/faq/">FAQs</a>
 <a class="btn btn-primary" href="/#contact">Book a Briefing</a>
 </div>
 <nav aria-label="Main">
@@ -71,7 +76,7 @@ const year = new Date().getFullYear();
 </div>
 <button class="nav-toggle" type="button" aria-label="Open menu" aria-controls="mobile-menu" aria-expanded="false"><span></span><span></span><span></span></button>
 <a class="btn btn-primary" href="/#contact">Book a Briefing</a>
-<div class="portal-login"><a class="btn btn-secondary nav-secondary" href="/faq">FAQs</a></div>
+<div class="portal-login"><a class="btn btn-secondary nav-secondary" href="/faq/">FAQs</a></div>
 </div>
 </nav>
 <span id="main" tabindex="-1"></span>
@@ -82,7 +87,7 @@ const year = new Date().getFullYear();
 <div class="footer-info"><div class="logo footer-logo">WRAYMATTER<span class="text-accent">CONSULTING</span></div><p>{site.shortDescription}</p></div>
 <div class="footer-links">
 <div><h2 class="footer-h">Services</h2><ul>{services.map((s) => <li><a href={servicePath(s)}>{s.data.menu}</a></li>)}</ul></div>
-<div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq">FAQs</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+<div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/#contact">Contact</a></li></ul></div>
 </div>
 </div>
 <div class="footer-copy">&copy; {year} {site.legalName}. All rights reserved.</div>
