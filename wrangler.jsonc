@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers static site. Cloudflare runs `npm run build`, then serves ./dist.
-  "name": "wraymatter-website",
+  "name": "website",
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./dist",
