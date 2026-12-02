@@ -10,8 +10,8 @@ keywords:
   - cloud migration consultancy
   - technology commercial advisory
   - vendor-neutral technology consultancy
-h1: Technology Choices Your Board
-h1Accent: Can Trust
+h1: Keep Control of Your Data,
+h1Accent: Your AI and Your Costs
 servicesTitle: Five Disciplines, One Accountable Partner
 servicesIntro: "Technology problems rarely stay in one lane: an AI programme raises sovereignty questions, a cloud move reshapes your contracts. WrayMatter brings these disciplines together, with one senior team accountable for the outcome. Each has its own page with the full detail."
 trustLabel: Vendor-neutral expertise across
