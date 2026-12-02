@@ -6,13 +6,21 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# One deploy at a time; a newer run waits rather than racing an older one.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
+      # Always build the newest main, so a late-arriving run can never redeploy an older commit.
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Set up Node
         uses: actions/setup-node@v4

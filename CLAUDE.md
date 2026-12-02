@@ -7,6 +7,7 @@ Layout comes from the gnosis template; every word of copy lives in Markdown.
 
 - Do the whole job yourself: edit, build, commit and push straight to `main`. No branches, no pull requests.
 - Always run `npm run build` before committing. Never push a failing build.
+- After pushing, start the deploy yourself with `gh workflow run deploy.yml -R wraymatter/website --ref main` and wait for it with `gh run watch`. GitHub's push trigger can arrive many minutes late; the workflow always builds the newest `main`, so a late run is harmless.
 - Keep commits small and described in plain English (e.g. "Reword the data sovereignty intro").
 - Ask before deleting pages or services.
 
