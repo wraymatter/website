@@ -1,6 +1,6 @@
 # WrayMatter Consulting website
 
-Static Astro site, hosted on Cloudflare Workers (static assets, config in `wrangler.jsonc`). Every push to `main` rebuilds and publishes the live site.
+Static Astro site, hosted on Cloudflare Workers (static assets, config in `wrangler.jsonc`). Every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes the live site. Cloudflare's own Git builds are not used.
 Layout comes from the gnosis template; every word of copy lives in Markdown.
 
 ## How Claude works on this repo
