@@ -10,6 +10,7 @@ const settings = defineCollection({
     legalName: z.string(),
     url: z.string().url(),
     email: z.string(),
+    bookingUrl: z.string().url(),
     locale: z.string(),
     lang: z.string(),
     themeColor: z.string(),

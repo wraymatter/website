@@ -3,6 +3,7 @@
 name: WrayMatter Consulting
 legalName: WrayMatter Consulting
 url: https://www.wraymatter.com
+bookingUrl: "https://calendar.proton.me/bookings#u2ZxI7__tXxN9q35M6iZLL7uLl2vIxKES5cadVEMNg4="
 email: hello@wraymatter.com
 locale: en_GB
 lang: en-GB
