@@ -8,6 +8,8 @@ const settings = defineCollection({
   schema: z.object({
     name: z.string(),
     legalName: z.string(),
+    companyNumber: z.string(),
+    registeredIn: z.string(),
     url: z.string().url(),
     email: z.string(),
     bookingUrl: z.string().url(),

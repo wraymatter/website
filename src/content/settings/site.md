@@ -1,7 +1,9 @@
 ---
 # Site-wide settings. Confirm url and email before going live.
 name: WrayMatter Consulting
-legalName: WrayMatter Consulting
+legalName: WrayMatter Consulting Ltd
+companyNumber: "17061888"
+registeredIn: England and Wales
 url: https://www.wraymatter.com
 bookingUrl: "https://calendar.proton.me/bookings#u2ZxI7__tXxN9q35M6iZLL7uLl2vIxKES5cadVEMNg4="
 email: hello@wraymatter.com

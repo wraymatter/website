@@ -54,6 +54,7 @@ export function orgSchema(site: Site, services: Service[]) {
     '@id': `${site.url}/#organization`,
     name: site.name,
     legalName: site.legalName,
+    identifier: { '@type': 'PropertyValue', propertyID: 'Companies House company number', value: site.companyNumber },
     url: site.url + '/',
     logo: abs('/logo.png'),
     image: abs('/og-image.png'),
