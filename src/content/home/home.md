@@ -1,6 +1,6 @@
 ---
-seoTitle: "WrayMatter Consulting | Sovereignty, AI & Cloud Advisory"
-metaDescription: Independent consultancy helping leaders control their data, adopt LLM and agentic AI safely, modernise media workflows, move to cloud and cut technology costs.
+seoTitle: WrayMatter Consulting | UK Sovereignty, AI & Cloud Advisory
+metaDescription: Independent UK consultancy helping leaders control their data, adopt AI safely, modernise media workflows, move to cloud and cut technology costs.
 keywords:
   - digital sovereignty consultancy
   - LLM consultancy
@@ -145,7 +145,7 @@ principles:
     title: Bespoke, never packaged
     text: No tiers, bundles or templates. The work is scoped to the decision in front of you.
 aboutLabel: The WrayMatter Advantage
-aboutText: "Senior practitioners, not a pyramid of juniors. WrayMatter combines hands-on experience across media, technology and commercial leadership, and stays vendor-neutral: our only incentive is the right outcome for your organisation."
+aboutText: "Senior practitioners, not a pyramid of juniors. WrayMatter combines hands-on experience across media, technology and commercial leadership, and stays vendor-neutral: our only incentive is the right outcome for your organisation. Based in the UK, we work across the UK and Europe, and further afield when the work calls for it."
 aboutLink: Read the questions leaders ask us
 contactTitle: Ready to Start?
 contactIntro: "Talk to a senior consultant, free and without obligation, about the decision in front of you: AI adoption, digital sovereignty, a cloud move or a contract renewal. Share a few details and we will reply promptly."

@@ -4,7 +4,7 @@ menu: Commercial
 label: Commercial
 title: Commercial and Supplier Advisory
 seoTitle: Technology Commercial Advisory | WrayMatter Consulting
-metaDescription: "Technology commercial advisory: vendor selection and procurement, contract negotiation, software, cloud and AI licence optimisation, and commercial models for new digital services."
+metaDescription: "Technology commercial advisory: vendor selection, procurement, contract negotiation, and software, cloud and AI licence optimisation."
 card: Vendor selection, contract negotiation and licence optimisation that put you back in control of technology spend.
 layout: light
 capabilities:

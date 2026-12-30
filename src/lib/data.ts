@@ -60,6 +60,8 @@ export function orgSchema(site: Site, services: Service[]) {
     email: site.email,
     description: site.description,
     slogan: site.tagline,
+    sameAs: [site.linkedin],
+    areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['English'] },
     knowsAbout: [...new Set(services.flatMap((s) => s.data.keywords))],
     hasOfferCatalog: {

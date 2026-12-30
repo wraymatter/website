@@ -4,7 +4,7 @@ menu: Digital Sovereignty
 label: Digital Sovereignty
 title: Digital Sovereignty and Data Control
 seoTitle: Digital Sovereignty Consultancy | WrayMatter Consulting
-metaDescription: "Digital sovereignty consultancy for leadership teams: sovereignty risk assessment, sovereign cloud architecture, GDPR, NIS2 and DORA alignment, exit planning and sovereign AI."
+metaDescription: "Digital sovereignty consultancy: sovereignty risk assessment, sovereign cloud, GDPR, NIS2 and DORA alignment, exit planning and sovereign AI."
 card: Know where your data lives, who can reach it and how you would leave. Sovereign architecture, residency and exit planning.
 # layout options: light, images, dark, panel
 layout: light

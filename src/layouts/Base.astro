@@ -87,7 +87,7 @@ const year = new Date().getFullYear();
 <div class="footer-info"><div class="logo footer-logo"><img src="/wraymatter-wordmark.svg" alt={site.name} width="212" height="40" loading="lazy" /></div><p>{site.shortDescription}</p></div>
 <div class="footer-links">
 <div><h2 class="footer-h">Services</h2><ul>{services.map((s) => <li><a href={servicePath(s)}>{s.data.menu}</a></li>)}</ul></div>
-<div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/#contact">Contact</a></li></ul></div>
+<div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/#contact">Contact</a></li><li><a href={site.linkedin} rel="noopener" target="_blank">LinkedIn</a></li></ul></div>
 </div>
 </div>
 <div class="footer-copy">&copy; {year} {site.legalName}. All rights reserved.</div>

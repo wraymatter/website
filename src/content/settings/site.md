@@ -5,11 +5,14 @@ legalName: WrayMatter Consulting
 url: https://www.wraymatter.com
 bookingUrl: "https://calendar.proton.me/bookings#u2ZxI7__tXxN9q35M6iZLL7uLl2vIxKES5cadVEMNg4="
 email: hello@wraymatter.com
+linkedin: https://www.linkedin.com/company/wraymatter/
+# Where we work, nearest first. Used in the business details search engines read.
+areaServed: [United Kingdom, Europe, Worldwide]
 locale: en_GB
 lang: en-GB
 themeColor: "#0C2F4F"
 tagline: Keep control of your data, your AI and your costs
-shortDescription: Independent consultancy for digital sovereignty, AI, media workflows, cloud migration and commercial.
+shortDescription: Independent UK consultancy for digital sovereignty, AI, media workflows, cloud migration and commercial, working across the UK, Europe and beyond.
 # Small interface labels used across the site.
 labels:
   newTab: (opens in a new tab)

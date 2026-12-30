@@ -5,7 +5,7 @@ label: "AI: LLM & Agentic"
 cardTitle: LLM and Agentic AI Delivery
 title: LLM and Agentic AI Strategy and Delivery
 seoTitle: LLM & Agentic AI Consultancy | WrayMatter Consulting
-metaDescription: "LLM and agentic AI consultancy for executive teams: AI strategy and business case, EU AI Act and GDPR governance, production agent delivery and vendor-neutral model selection."
+metaDescription: "LLM and agentic AI consultancy: AI strategy and business case, EU AI Act and GDPR governance, production AI agents and vendor-neutral model selection."
 card: From AI strategy to governed, production-grade LLM and agent systems that deliver measurable returns.
 layout: images
 capabilities:

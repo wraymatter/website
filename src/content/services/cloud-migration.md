@@ -5,7 +5,7 @@ label: Cloud Migrations
 cardTitle: Cloud Migration and Modernisation
 title: Cloud Migration, Modernisation and FinOps Delivery
 seoTitle: Cloud Migration Consultancy | WrayMatter Consulting
-metaDescription: "Cloud migration consultancy: estate assessment, landing zones, migration planning and execution, and FinOps. Public, sovereign or hybrid cloud, with a documented exit route and no lock-in."
+metaDescription: "Cloud migration consultancy: assessment, landing zones, migration and FinOps across public, sovereign or hybrid cloud, with an exit route and no lock-in."
 card: Move to the right cloud, sovereign, public or hybrid, on a plan that protects service, budget and your exit options.
 layout: panel
 capabilities:

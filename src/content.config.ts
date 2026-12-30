@@ -11,6 +11,8 @@ const settings = defineCollection({
     url: z.string().url(),
     email: z.string(),
     bookingUrl: z.string().url(),
+    linkedin: z.string().url(),
+    areaServed: z.array(z.string()),
     locale: z.string(),
     lang: z.string(),
     themeColor: z.string(),

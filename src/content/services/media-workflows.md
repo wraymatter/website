@@ -5,7 +5,7 @@ label: Media Workflows
 cardTitle: Media Workflow Transformation
 title: Media Workflow Design, Automation and Operational Transformation
 seoTitle: Media Workflow Consultancy | WrayMatter Consulting
-metaDescription: "Media workflow consultancy for broadcasters, publishers and brands: end-to-end workflow design, MAM and metadata, AI in the media supply chain, cloud production and multi-platform delivery."
+metaDescription: "Media workflow consultancy for broadcasters, publishers and brands: workflow design, MAM and metadata, AI in the supply chain and multi-platform delivery."
 card: "Ingest to distribution: faster, leaner and automated content supply chains for broadcasters, publishers and brands."
 layout: dark
 capabilities:

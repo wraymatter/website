@@ -1,6 +1,6 @@
 ---
 seoTitle: FAQs | WrayMatter Consulting
-metaDescription: Answers to the questions executives ask WrayMatter Consulting about digital sovereignty, LLM and agentic AI, media workflows, cloud migration, commercial advisory, cost and getting started.
+metaDescription: Straight answers on digital sovereignty, agentic AI, media workflows, cloud migration, commercial advisory, cost and getting started with WrayMatter.
 keywords:
   - WrayMatter Consulting FAQ
   - what is digital sovereignty
@@ -47,6 +47,10 @@ Yes. Media workflows are one of our five core disciplines. We help broadcasters,
 ## How can you reduce our technology spend?
 
 Our commercial advisory work audits software, cloud and AI usage against real need, removes unused licences and over-provisioning, renegotiates renewals and contracts, and introduces simple controls so savings last. For new purchases we run structured vendor selection so you buy the right thing on the right terms from the start.
+
+## Where do you work?
+
+We are based in the UK and work with organisations across the UK and Europe. We also take on engagements further afield, with travel and expenses covered by the client and agreed as part of the scope. Much of the work can be done remotely, so distance is rarely a barrier.
 
 ## How much does an engagement with WrayMatter cost?
 
