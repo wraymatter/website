@@ -495,3 +495,10 @@ html:not(.js) .service-art { transform: none; }
   section { padding: 4.5rem 0; }
   .section-header { margin-bottom: 2.5rem; }
 }
+
+/* Logos */
+.logo img { display: block; height: 40px; width: auto; }
+.footer-logo img { height: 44px; }
+.about-strip-image { display: grid; place-items: center; background: var(--color-dark); }
+.about-strip-image img { width: 66%; height: auto; object-fit: contain; }
+@media (max-width: 768px) { .logo img { height: 32px; } }

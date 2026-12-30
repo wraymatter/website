@@ -69,7 +69,7 @@ const year = new Date().getFullYear();
 </div>
 <nav aria-label="Main">
 <div class="container nav-content">
-<a class="logo" href="/" aria-label={`${site.name} home`}>WRAYMATTER<span class="text-accent">CONSULTING</span></a>
+<a class="logo" href="/" aria-label={`${site.name} home`}><img src="/wraymatter-wordmark.svg" alt={site.name} width="212" height="40" /></a>
 <div class="nav-links">
 <div class="nav-dropdown"><button class="nav-dropdown-trigger" type="button" aria-haspopup="true">Services</button><div class="nav-dropdown-menu">{services.map((s) => <a href={servicePath(s)}>{s.data.menu}</a>)}</div></div>
 <a href="/#methodology">Approach</a><a href="/#outcomes">Outcomes</a><a href="/#about">About</a>
@@ -84,7 +84,7 @@ const year = new Date().getFullYear();
 <footer>
 <div class="container">
 <div class="footer-content">
-<div class="footer-info"><div class="logo footer-logo">WRAYMATTER<span class="text-accent">CONSULTING</span></div><p>{site.shortDescription}</p></div>
+<div class="footer-info"><div class="logo footer-logo"><img src="/wraymatter-wordmark.svg" alt={site.name} width="212" height="40" loading="lazy" /></div><p>{site.shortDescription}</p></div>
 <div class="footer-links">
 <div><h2 class="footer-h">Services</h2><ul>{services.map((s) => <li><a href={servicePath(s)}>{s.data.menu}</a></li>)}</ul></div>
 <div><h2 class="footer-h">Consultancy</h2><ul><li><a href="/#methodology">Our Approach</a></li><li><a href="/#outcomes">Outcomes</a></li><li><a href="/#about">About</a></li><li><a href="/faq/">FAQs</a></li><li><a href="/#contact">Contact</a></li></ul></div>
