@@ -1,5 +1,5 @@
 ---
-seoTitle: "WrayMatter Consulting | Sovereignty, AI & Cloud Advisory"
+seoTitle: "WrayMatter Consulting | Data Sovereignty, AI & Cloud Advisory"
 metaDescription: Independent UK consultancy helping leaders control their data, adopt AI safely, modernise media workflows, move to cloud and cut technology costs.
 keywords:
   - digital sovereignty consultancy
@@ -145,11 +145,11 @@ principles:
     title: Bespoke, never packaged
     text: No tiers, bundles or templates. The work is scoped to the decision in front of you.
 aboutLabel: The WrayMatter Advantage
-aboutText: "Senior practitioners, not a pyramid of juniors. WrayMatter combines hands-on experience across media, technology and commercial leadership, and stays vendor-neutral: our only incentive is the right outcome for your organisation. Based in the UK, we work across the UK and Europe, and further afield when the work calls for it."
+aboutText: "Founded and led by Jon Wray. Senior practitioners, not a pyramid of juniors. WrayMatter combines hands-on experience across media, technology and commercial leadership, and stays vendor-neutral: our only incentive is the right outcome for your organisation. Based in the UK, we work across the UK and Europe, and further afield when the work calls for it."
 aboutLink: Read the questions leaders ask us
 contactTitle: Ready to Start?
 contactIntro: "Talk to a senior consultant, free and without obligation, about the decision in front of you: AI adoption, digital sovereignty, a cloud move or a contract renewal. Share a few details and we will reply promptly."
 pricingNote: Pricing is set per engagement, as a fixed fee, phased plan, day rate or outcome-based model, to suit the work.
 ---
 
-Sovereignty, AI, media operations, cloud and supplier contracts are now leadership decisions, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.
+Data sovereignty, AI, media operations, cloud and supplier contracts are now leadership decisions, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.

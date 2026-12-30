@@ -6,6 +6,7 @@ url: https://www.wraymatter.com
 bookingUrl: "https://calendar.proton.me/bookings#u2ZxI7__tXxN9q35M6iZLL7uLl2vIxKES5cadVEMNg4="
 email: hello@wraymatter.com
 linkedin: https://www.linkedin.com/company/wraymatter/
+founder: Jon Wray
 # Where we work, nearest first. Used in the business details search engines read.
 areaServed: [United Kingdom, Europe, Worldwide]
 locale: en_GB
