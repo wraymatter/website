@@ -9,6 +9,7 @@ bookingUrl: "https://calendar.proton.me/bookings#u2ZxI7__tXxN9q35M6iZLL7uLl2vIxK
 email: hello@wraymatter.com
 linkedin: https://www.linkedin.com/company/wraymatter/
 founder: Jonathan Wray
+founderTitle: Founder and Managing Director
 # Where we work, nearest first. Used in the business details search engines read.
 areaServed: [United Kingdom, Europe, Worldwide]
 locale: en_GB

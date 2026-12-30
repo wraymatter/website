@@ -62,7 +62,7 @@ export function orgSchema(site: Site, services: Service[]) {
     description: site.description,
     slogan: site.tagline,
     sameAs: [site.linkedin],
-    founder: { '@type': 'Person', name: site.founder, jobTitle: 'Founder' },
+    founder: { '@type': 'Person', name: site.founder, jobTitle: site.founderTitle },
     areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })),
     contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: site.email, availableLanguage: ['English'] },
     knowsAbout: [...new Set(services.flatMap((s) => s.data.keywords))],
