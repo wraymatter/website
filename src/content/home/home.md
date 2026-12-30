@@ -1,5 +1,5 @@
 ---
-seoTitle: WrayMatter Consulting | UK Sovereignty, AI & Cloud Advisory
+seoTitle: "WrayMatter Consulting | Sovereignty, AI & Cloud Advisory"
 metaDescription: Independent UK consultancy helping leaders control their data, adopt AI safely, modernise media workflows, move to cloud and cut technology costs.
 keywords:
   - digital sovereignty consultancy
