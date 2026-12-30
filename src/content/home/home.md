@@ -1,5 +1,5 @@
 ---
-seoTitle: "WrayMatter Consulting | Data Sovereignty, AI & Cloud Advisory"
+seoTitle: "WrayMatter Consulting | Digital Sovereignty, AI & Cloud Advisory"
 metaDescription: Independent UK consultancy helping leaders control their data, adopt AI safely, modernise media workflows, move to cloud and cut technology costs.
 keywords:
   - digital sovereignty consultancy
@@ -152,4 +152,4 @@ contactIntro: "Talk to a senior consultant, free and without obligation, about t
 pricingNote: Pricing is set per engagement, as a fixed fee, phased plan, day rate or outcome-based model, to suit the work.
 ---
 
-Data sovereignty, AI, media operations, cloud and supplier contracts are now leadership decisions, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.
+Digital sovereignty, AI, media operations, cloud and supplier contracts are now leadership decisions, and the cost of getting them wrong is measured in regulatory exposure, lock-in and lost margin. WrayMatter gives executive teams independent, senior advice and the delivery muscle to turn it into results.
