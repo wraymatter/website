@@ -207,7 +207,7 @@ footer { padding: 5rem 0 3rem; background: var(--color-dark); color: #ffffffe6; 
 .footer-links ul { display: flex; flex-direction: column; gap: 0.75rem; }
 .footer-links a { font-size: 0.9rem; color: #aebbd1b3; transition: var(--ease); }
 .footer-links a:hover { color: var(--color-primary); }
-.footer-copy { padding-top: 2.5rem; border-top: 1px solid #aebbd11f; text-align: center; font-size: 0.8rem; color: #aebbd180; }
+.footer-copy { padding-top: 2.5rem; border-top: 1px solid #aebbd11f; text-align: center; font-size: 0.8rem; color: #aebbd1cc; }
 
 /* ---------- Service pages ---------- */
 .page-hero { padding: 11rem 0 4rem; border-bottom: 1px solid var(--color-border); }
